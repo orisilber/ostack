@@ -8,7 +8,9 @@ reworked into a single working agreement specific to ostack), principles
 flags), how, why, blast-radius, arena, swarm, interrogate, no-comments, recall,
 unslop (with technical-writing's document modes and sentence style),
 typescript-best-practices, verification-skill (merged from
-create-verification-skill and maintain-verification-skill).
+create-verification-skill and maintain-verification-skill),
+create-formal-verification-skill (with maintain-formal-verification-skill's
+drift check), statechart.
 
 MIT License
 
