@@ -10,7 +10,7 @@ unslop (with technical-writing's document modes and sentence style),
 typescript-best-practices, verification-skill (merged from
 create-verification-skill and maintain-verification-skill),
 create-formal-verification-skill (with maintain-formal-verification-skill's
-drift check).
+drift check), statechart.
 
 MIT License
 

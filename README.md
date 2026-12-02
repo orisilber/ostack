@@ -77,7 +77,7 @@ skill stays explicit through `/verification-skill create` or
 Skills with `disable-model-invocation: true` start only when you name them:
 
 `blahaj-mode`, `arena`, `blast-radius`, `create-formal-verification-skill`,
-`interrogate`, `no-comments`, `swarm`, and `verification-skill`.
+`interrogate`, `no-comments`, `statechart`, `swarm`, and `verification-skill`.
 
 For example, `/blahaj-mode Fix the pagination bug` works the bug to a local
 change, `/blahaj-mode deliver Fix the pagination bug` carries it through
@@ -101,6 +101,7 @@ below for what changed).
 | `feature-retention-tests` | ostack | Features: permanent behavioral coverage only after implementation and real-interface acceptance |
 | `verification-skill` | pstack | Create or audit a project-local verifier with exact checks, control instructions, a feature map, and a structural linter |
 | `create-formal-verification-skill` | pstack | Model-check, prove, or bound-check one high-risk property and leave a project-local `formal-<area>` skill that reruns it and tracks drift |
+| `statechart` | pstack | Run a TLA+ model through TLC or audit a Lean 4 proof, and tell each bug as its shortest path in plain words with a Mermaid chart |
 | `verify-changes` | ostack | Pre-push gate: run declared checks and affected project-local verification, block on failure |
 | `e2e-verify` | ostack | Browser verification through a project-local verifier or Playwright fallback |
 | `babysit-gitlab-mr` | ostack | Drive a GitLab MR end-to-end: `!review` loop with the review bot, pipeline gate, optional comment watch mode |
@@ -164,7 +165,8 @@ step if you want the agent doing the mechanics under supervision.
 
 `blahaj-mode`, `principles`, `how`, `why`, `blast-radius`, `arena`, `swarm`,
 `interrogate`, `no-comments`, `recall`, `unslop`, `typescript-best-practices`,
-`verification-skill`, and `create-formal-verification-skill` are adapted from
+`verification-skill`, `create-formal-verification-skill`, and `statechart` are
+adapted from
 [pstack](https://github.com/poteto/pstack) by Lauren Tan (MIT). See
 [`NOTICE`](NOTICE). Changes from upstream:
 
@@ -181,8 +183,10 @@ step if you want the agent doing the mechanics under supervision.
 - `create-formal-verification-skill` adds outcomes and an edit scope, places
   the generated skill in the project-local skill root as `formal-<area>`, and
   folds the drift check from `maintain-formal-verification-skill` into the
-  generated skill instead of shipping a second skill. It replays
-  counterexamples against the code without pstack's `statechart` renderer.
+  generated skill instead of shipping a second skill.
+- `statechart` is vendored from pstack commit `398a438` without its test
+  corpus. The Lean 4 workflow moves to a reference file, and the TLA+ run
+  documents the `TLA2TOOLS` and `JAVA` fallback for machines without `mise`.
 - Cursor-specific hooks kept as the default path, with a fallback named for
   single-vendor hosts: subagent types and transcript locations.
 - GitHub/graphite replaced by GitLab (`glab`) and Linear/Notion by Jira and

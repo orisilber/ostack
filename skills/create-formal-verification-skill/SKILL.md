@@ -125,6 +125,16 @@ pass on a model that no longer describes the code is the dangerous case,
 because it looks like a proof. Use this repo's real commands, paths, and nouns,
 and leave no placeholders.
 
+If the check is a TLA+ model or a Lean 4 proof, run it through the
+[`statechart`](../statechart/SKILL.md) skill yourself, and tell the next agent
+to read every result with it. It shows each invariant violation as its
+shortest path in plain words, draws how the system moves between states when
+the check passes, and audits a Lean proof for gaps and custom axioms. Ship a
+`--view` module beside the model so its labels use this repo's nouns. Refer to
+`statechart` by name: its commands, options, and install paths change between
+releases and machines, so copy none of them into the generated skill or its
+scripts.
+
 ## Prove it before you hand off
 
 Follow the generated skill once, as the next agent would, on a scratch change
